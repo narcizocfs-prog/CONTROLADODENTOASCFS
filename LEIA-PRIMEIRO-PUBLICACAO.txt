@@ -1,0 +1,57 @@
+CFS 2026 — VERSÃO PARA PUBLICAR NO RENDER (Next.js)
+Versão: 1.0.1
+
+=== O QUE É ESTE PACOTE ===
+Sistema web Next.js de controle de notas CFS 2026.
+NÃO é o app Python antigo (server.py). Use Web Service Node no Render.
+
+=== ANTES DE ENVIAR AO GITHUB ===
+Confirme que estes itens existem na RAIZ do repositório:
+  app/
+  components/
+  lib/
+  public/
+  scripts/
+  package.json
+  render.yaml
+  middleware.ts
+  next.config.js
+
+NÃO envie:
+  node_modules/
+  .next/
+  data/*.db (banco local)
+  .env ou .env.local
+
+=== GITHUB ===
+1. Crie repositório vazio (ex.: cfs-2026-notas)
+2. Envie TODO o conteúdo desta pasta (ou o ZIP gerado)
+3. Confirme no navegador que a pasta app/ aparece na raiz
+
+=== RENDER ===
+1. New → Blueprint (recomendado) OU New → Web Service
+2. Tipo: Web Service (NÃO Static Site)
+3. Publish Directory: VAZIO (não use "dist")
+4. Conecte o repositório GitHub
+5. O render.yaml já configura:
+   - Build: npm install && npm run build
+   - Start: npm run start:render
+   - Node 22.12.0
+   - Disco /var/data (SQLite persistente)
+   - JWT_SECRET gerado automaticamente
+
+=== APÓS O DEPLOY ===
+URL: https://SEU-SERVICO.onrender.com/login
+
+Credenciais demo (SEED_DEMO_DATA=true):
+  admin.geral / admin123
+  ctrl.pelotao1 / pelotao1
+  disc.2026001 / discente123
+
+Altere as senhas em produção.
+
+=== GERAR ZIP PARA UPLOAD ===
+PowerShell na pasta do projeto:
+  .\scripts\criar-pacote-render.ps1
+
+Detalhes completos: DEPLOY.md
