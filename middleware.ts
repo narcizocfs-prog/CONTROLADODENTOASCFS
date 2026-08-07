@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySession } from '@/lib/session';
-
+import { canAccessRoute, getDashboardPath } from '@/lib/permissions';
 const PUBLIC_PATHS = ['/login', '/api/auth/login', '/api/auth/me', '/api/health'];
 
 export async function middleware(request: NextRequest) {
@@ -33,8 +33,11 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  const response = NextResponse.next();
-  response.headers.set('x-user-id', user.id);
+  if (!pathname.startsWith('/api/') && !canAccessRoute(user, pathname)) {
+    return NextResponse.redirect(new URL(getDashboardPath(user.role), request.url));
+  }
+
+  const response = NextResponse.next();  response.headers.set('x-user-id', user.id);
   response.headers.set('x-user-role', user.role);
   return response;
 }
