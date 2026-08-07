@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": "22.12.0"
   },
   "scripts": {
     "dev": "node --experimental-sqlite node_modules/next/dist/bin/next dev",
-    "build": "node --experimental-sqlite node_modules/next/dist/bin/next build",
+    "build": "node scripts/check-structure.mjs && node --experimental-sqlite node_modules/next/dist/bin/next build",
     "start": "npm run start:render",
     "start:local": "node --experimental-sqlite node_modules/next/dist/bin/next start",
     "start:render": "node --experimental-sqlite ./node_modules/tsx/dist/cli.mjs scripts/bootstrap-db.ts && node --experimental-sqlite node_modules/next/dist/bin/next start",

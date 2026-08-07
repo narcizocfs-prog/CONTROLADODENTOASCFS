@@ -171,11 +171,45 @@ data/                → SQLite (ignorado no Git; persistente no Render)
 
 | Problema | Solução |
 |----------|---------|
-| Build falha no Render | Confirme Node **22+** |
+| **`Couldn't find any pages or app directory`** | A pasta `app/` **não está no GitHub**. Abra o repositório no navegador e confirme que `app/` aparece na **raiz**, ao lado de `package.json`. Refaça o `git push` com todos os arquivos (veja seção 2). |
+| **`Publish directory dist does not exist`** | Serviço criado como **Static Site**. Apague e crie **Web Service**. |
+| Build falha no Render | Confirme Node **22.12.0** (arquivo `.node-version` na raiz) |
 | Login não funciona | Verifique `JWT_SECRET` definido |
 | Banco vazio após redeploy | Configure disco em `/var/data` |
 | Seed não rodou | Defina `SEED_DEMO_DATA=true` e redeploy |
 | App lenta no free tier | Render free “dorme” após inatividade — normal |
+
+### Conferir no GitHub (obrigatório antes do deploy)
+
+Na **raiz** do repositório devem aparecer:
+
+```
+app/
+components/
+lib/
+public/
+package.json
+render.yaml
+middleware.ts
+next.config.js
+```
+
+Se só existirem `package.json`, `render.yaml` e `README.md` **sem** a pasta `app/`, o deploy sempre falhará.
+
+### Comando para enviar tudo de uma vez
+
+```powershell
+Set-Location "C:\Users\Isaias Narcizo\Desktop\BASE-OFICIAL-RESTRICAO-LAYOUT-MODELO-2026-07-31"
+
+git init
+git add app components lib public scripts middleware.ts next.config.js package.json package-lock.json render.yaml tsconfig.json tailwind.config.ts postcss.config.js .gitignore .env.example .node-version DEPLOY.md README.md exemplos types
+git status
+# Deve listar centenas de arquivos dentro de app/
+git commit -m "CFS 2026 Next.js completo com pasta app"
+git push -u origin main --force
+```
+
+> Use `--force` somente se o repositório remoto tiver arquivos errados/incompletos e você tiver certeza de substituí-lo.
 
 ---
 
